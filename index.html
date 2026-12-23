@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#203B66">
+<title>EduOne | School management for every school</title>
+<meta name="description" content="EduOne (eduone.com.ng): register your school and run attendance, results, fees and records in one place.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120'%3E%3Cpath d='M50 4C50 4 8 50 8 76a42 42 0 0 0 84 0C92 50 50 4 50 4Z' fill='%23477BFF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#203B66;--red:#D71920;--blue:#477BFF;--lav:#E9E5FF;--coral:#FF8585;--pale:#EEF4FF;--mint:#E5F4EA;--ink:#14243f;
+--disp:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--body:"Figtree","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+section{scroll-margin-top:70px}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:#fff;overflow-x:hidden;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--navy);color:#fff;padding:8px 14px;border-radius:8px;z-index:99}.skip:focus{left:8px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+h1,h2{font-family:var(--disp);color:var(--navy);line-height:1.04;letter-spacing:-.025em}
+h1{font-size:clamp(2.5rem,6.4vw,4.9rem);font-weight:800}
+h2{font-size:clamp(1.9rem,4.4vw,3.2rem);font-weight:800}
+.sub{max-width:56ch;margin-top:14px;font-size:1.08rem;color:#3d5273}
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) clamp(14px,3vw,36px) 10px;background:rgba(255,255,255,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(32,59,102,.08);transition:box-shadow .3s}
+.nav.sc{box-shadow:0 8px 30px rgba(32,59,102,.1)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--disp);font-weight:800;color:var(--navy);font-size:.95rem;letter-spacing:.01em;min-width:0}
+.brand .mark{width:34px;height:40px;flex:none}.wm b{color:var(--blue)}.brand img,.crest-fb{width:40px;height:40px;flex:none;object-fit:contain}
+.crest-fb{border-radius:14px 14px 50% 50%;background:linear-gradient(160deg,var(--navy),var(--blue));box-shadow:inset 0 -6px 0 var(--red)}
+.brand span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-r{display:flex;align-items:center;gap:6px}
+.link{padding:10px 14px;text-decoration:none;font-weight:600;color:var(--navy);border-radius:99px;transition:background .2s}
+.link:hover{background:var(--pale)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:99px;font-weight:600;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .25s cubic-bezier(.3,1.4,.5,1),box-shadow .25s,background .2s}
+.btn:hover{transform:translateY(-3px) scale(1.03)}.btn:active{transform:scale(.97)}
+.btn.sm{min-height:42px;padding:0 20px}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 8px 20px rgba(215,25,32,.28)}
+.btn-navy{background:var(--navy);color:#fff;box-shadow:0 10px 26px rgba(32,59,102,.3)}
+.btn-ghost{border-color:var(--navy);color:var(--navy);background:rgba(255,255,255,.5)}
+.btn-ghost:hover{background:#fff}
+/* hero */
+.hero{position:relative;overflow:hidden;min-height:100svh;padding:110px 0 50px;background:linear-gradient(135deg,#fff 0%,var(--pale) 45%,var(--lav) 100%);display:grid;align-items:center}
+#dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none;animation:drift 18s ease-in-out infinite alternate}
+.b1{width:420px;height:420px;background:var(--blue);top:-120px;right:-80px;opacity:.28}
+.b2{width:340px;height:340px;background:var(--coral);bottom:-100px;left:8%;opacity:.3;animation-duration:23s}
+.b3{width:260px;height:260px;background:#b7a8ff;top:30%;left:-80px;opacity:.35;animation-duration:27s}
+@keyframes drift{to{transform:translate(40px,-30px) scale(1.15)}}
+.hero-in{position:relative;max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,48px);display:grid;grid-template-columns:1fr 1.1fr;gap:20px;align-items:center}
+.kicker{display:inline-block;padding:6px 14px;border-radius:99px;background:#fff;color:var(--red);font-weight:600;font-size:.9rem;box-shadow:0 4px 14px rgba(32,59,102,.08);margin-bottom:18px}
+.lead{margin-top:20px;max-width:44ch;font-size:1.2rem;color:#3d5273}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-txt>*{animation:rise .9s both cubic-bezier(.2,.8,.2,1)}
+.hero-txt>:nth-child(2){animation-delay:.08s}.hero-txt>:nth-child(3){animation-delay:.16s}.hero-txt>:nth-child(4){animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+/* stage */
+.stage-wrap{min-width:0}
+.stage{width:100%;aspect-ratio:600/560;max-width:640px;margin:0 auto;touch-action:manipulation}
+.stage.big{aspect-ratio:800/520;max-width:none}
+.stage svg{width:100%;height:100%;display:block;overflow:visible}
+.cap{text-align:center;margin-top:6px;min-height:3.2em;color:#3d5273;font-size:.98rem}
+.cap strong{color:var(--navy)}
+.par{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.drop{cursor:pointer;animation:bob var(--dur,6s) ease-in-out var(--del,0s) infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes bob{from{transform:translateY(-9px) rotate(-2deg)}to{transform:translateY(9px) rotate(2deg)}}
+.shp{transform-box:fill-box;transform-origin:center;transition:transform .35s cubic-bezier(.3,1.5,.5,1),filter .35s;filter:drop-shadow(0 14px 18px rgba(32,59,102,.28))}
+.drop:hover .shp,.drop:focus-visible .shp,.drop.on .shp{transform:scale(1.14);filter:drop-shadow(0 0 22px rgba(71,123,255,.75)) drop-shadow(0 14px 18px rgba(32,59,102,.3))}
+.drop:focus{outline:none}
+.ln{stroke:var(--blue);stroke-width:2;stroke-dasharray:3 9;stroke-linecap:round;opacity:.45;transition:opacity .3s,stroke-width .3s}
+.ln.on{opacity:1;stroke-width:3.5;stroke:var(--red);stroke-dasharray:6 8;animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-14}}
+.ring{fill:none;stroke:var(--blue);stroke-width:2;opacity:.5;transform-box:fill-box;transform-origin:center;animation:pulse 3.2s ease-out infinite}
+@keyframes pulse{from{transform:scale(1);opacity:.55}to{transform:scale(1.7);opacity:0}}
+.extra{opacity:.9;pointer-events:none}
+/* ecosystem */
+.eco{padding:clamp(70px,10vw,130px) 0;background:linear-gradient(180deg,var(--lav),var(--pale) 60%,#fff)}
+.eco-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:center;margin-top:26px}
+.panel{padding:30px;border-radius:44% 56% 52% 48%/38% 44% 56% 62%;background:rgba(255,255,255,.7);backdrop-filter:blur(10px);box-shadow:0 20px 50px rgba(32,59,102,.12);min-height:260px;display:flex;flex-direction:column;justify-content:center;transition:background .4s}
+.panel h3{font-family:var(--disp);font-size:1.7rem;color:var(--navy);margin-bottom:8px}
+.panel p{color:#3d5273;font-size:1.05rem}
+.panel>*{animation:fade .45s both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+/* showcase */
+.show{padding:clamp(70px,10vw,120px) 0;background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.show h2{color:#fff}.show .sub{color:#c8d6f2}
+.browsers{position:relative;height:clamp(300px,46vw,460px);margin-top:44px;perspective:1200px}
+.bw{position:absolute;border-radius:18px;background:#fff;box-shadow:0 40px 80px rgba(0,0,0,.35);overflow:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.bw.back{width:62%;height:78%;left:0;top:0;opacity:.55;transform:translate(var(--px,0),var(--py,0)) rotateY(14deg) rotateZ(-3deg)}
+.bw.front{width:72%;height:88%;right:0;bottom:0;transform:translate(var(--px,0),var(--py,0)) rotateY(-8deg) rotateZ(1.5deg)}
+.bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:var(--pale)}
+.bar i{width:10px;height:10px;border-radius:50%;background:var(--coral)}.bar i:nth-child(2){background:#ffd37a}.bar i:nth-child(3){background:#7bd6a0}
+.bar span{margin-left:10px;font-size:.78rem;color:#6b7fa3;background:#fff;padding:2px 14px;border-radius:99px}
+.body,.main{padding:18px;display:grid;gap:12px;align-content:start}
+.app{display:grid;grid-template-columns:28% 1fr;height:calc(100% - 38px)}
+.side{list-style:none;padding:16px 10px;background:var(--navy);display:grid;gap:6px;align-content:start}
+.side li{padding:8px 10px;border-radius:10px;color:#b8c8e8;font-size:clamp(.6rem,1.4vw,.85rem)}
+.side .on{background:var(--blue);color:#fff}
+.sk{height:14px;border-radius:99px;background:linear-gradient(90deg,var(--pale),var(--lav),var(--pale));background-size:200% 100%;animation:shim 3s linear infinite}
+.w90{width:90%}.w75{width:75%}.w60{width:60%}.w40{width:40%}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{height:64px;border-radius:16px}
+@keyframes shim{to{background-position:-200% 0}}
+.note{margin-top:22px;color:#9fb3d9;font-size:.92rem}
+/* final */
+.final{position:relative;overflow:hidden;text-align:center;padding:clamp(90px,13vw,170px) 0;background:linear-gradient(120deg,var(--blue),#7c6cf0 45%,var(--coral));background-size:200% 200%;animation:grad 14s ease-in-out infinite alternate;color:#fff}
+@keyframes grad{to{background-position:100% 100%}}
+.final h2{color:#fff}.final .sub{margin:14px auto 0;color:#fff;font-size:1.25rem}
+.b4{width:380px;height:380px;background:#fff;top:-120px;left:-60px;opacity:.25}.b5{width:300px;height:300px;background:var(--navy);bottom:-120px;right:-40px;opacity:.35}
+.final .wrap{position:relative}
+.btn-big{position:relative;overflow:hidden;margin-top:36px;min-height:64px;padding:0 54px;font-size:1.2rem;background:#fff;color:var(--navy);box-shadow:0 18px 40px rgba(20,36,63,.3)}
+.btn-big::before{content:"";position:absolute;width:160px;height:160px;left:var(--bx,50%);top:var(--by,50%);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(var(--coral),transparent 70%);opacity:0;transition:opacity .25s}
+.btn-big:hover::before{opacity:.7}.btn-big span{position:relative}
+.new{margin-top:22px}.new a{font-weight:600}
+.foot{position:relative;overflow:hidden;background:linear-gradient(160deg,#14243f,var(--navy) 70%,#2a4a82);color:#c8d6f2;padding:clamp(56px,8vw,90px) 0 0}
+.fd{position:absolute;border-radius:50% 0 50% 50%;transform:rotate(-45deg);pointer-events:none}
+.fd1{width:220px;height:220px;right:-60px;top:-70px;background:rgba(71,123,255,.22)}
+.fd2{width:120px;height:120px;left:46%;bottom:60px;background:rgba(255,133,133,.14)}
+.fd3{width:70px;height:70px;left:-20px;top:40%;background:rgba(155,140,255,.2)}
+.foot-in{position:relative;display:grid;grid-template-columns:1.5fr 1fr 1fr 1.1fr;gap:clamp(24px,4vw,56px)}
+.foot .brand{color:#fff}.foot .wm b{color:#6c97ff}
+.fb p{margin:18px 0;max-width:42ch;line-height:1.7}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pills span{padding:6px 14px;border-radius:99px 99px 99px 6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font-size:.85rem;color:#dfe8fb}
+.foot h4{font-family:var(--disp);color:#fff;font-size:1.1rem;margin-bottom:18px}
+.foot ul{list-style:none;padding:0;display:grid;gap:12px}
+.foot li a{text-decoration:none;display:inline-block;transition:color .2s,transform .25s}
+.foot li a:hover{color:var(--coral);transform:translateX(5px)}
+.foot li a.hot{color:var(--coral);font-weight:600}
+.foot .hot::before{content:"";display:inline-block;width:10px;height:10px;margin-right:9px;border-radius:50% 0 50% 50%;transform:rotate(-45deg);background:var(--coral)}
+.ct li{display:flex;gap:10px;align-items:flex-start;color:#fff}
+.ct svg{flex:none;width:18px;height:18px;margin-top:3px;fill:none;stroke:#8fb0ff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.soc{display:flex;gap:10px;margin-top:20px}
+.soc a{width:40px;height:40px;border-radius:50% 50% 50% 8px;display:grid;place-items:center;background:rgba(255,255,255,.1);transition:background .2s,transform .25s}
+.soc a:hover{background:var(--blue);transform:translateY(-3px)}
+.soc svg{width:18px;height:18px;fill:#fff}
+.foot-bar{position:relative;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:clamp(36px,5vw,60px);padding:22px;border-top:1px solid rgba(255,255,255,.12);font-size:.9rem;color:#9fb3d9}
+.foot-bar a{color:#fff}
+@media(max-width:900px){.foot-in{grid-template-columns:1fr 1fr}.fb{grid-column:1/-1}}
+@media(max-width:520px){.foot-in{grid-template-columns:1fr}}
+
+.qmk{padding:clamp(70px,10vw,120px) 0;background:linear-gradient(180deg,#fff,var(--mint) 55%,var(--pale))}
+.qmk-in{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.qmk .kicker{margin-bottom:14px}
+.ticks{list-style:none;padding:0;margin:20px 0 28px;display:grid;gap:10px}
+.ticks li{padding-left:34px;position:relative;font-weight:500;color:var(--navy)}
+.ticks li::before{content:"";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:linear-gradient(135deg,#43c59e,#1f8a74)}
+.ticks li::after{content:"";position:absolute;left:7px;top:6px;width:8px;height:4px;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+.blobcard{position:relative;max-width:460px;margin-inline:auto;padding:46px 40px;border-radius:46% 54% 50% 50%/40% 44% 56% 60%;background:rgba(255,255,255,.8);backdrop-filter:blur(10px);box-shadow:0 30px 70px rgba(32,59,102,.16);display:grid;gap:12px;animation:bob 7s ease-in-out infinite alternate}
+.blobcard .tag{justify-self:start;padding:4px 12px;border-radius:99px;background:var(--lav);color:var(--navy);font-size:.8rem;font-weight:600}
+.blobcard .q{font-family:var(--disp);font-weight:800;font-size:1.25rem;color:var(--navy);line-height:1.25}
+.opt{font:inherit;font-weight:600;color:var(--navy);text-align:left;padding:12px 18px;border-radius:99px;border:2px solid #d5def2;background:#fff;cursor:pointer;transition:transform .25s cubic-bezier(.3,1.4,.5,1),background .2s,border-color .2s}
+.opt:hover{transform:translateX(6px);border-color:var(--blue)}
+.opt.right{background:#d9f3e8;border-color:#43c59e}.opt.wrong{background:#ffe3e3;border-color:var(--coral)}
+@media(max-width:900px){.qmk-in{grid-template-columns:1fr}.blobcard{padding:40px 30px}}
+
+.roles{padding:clamp(70px,10vw,120px) 0;background:linear-gradient(180deg,var(--pale),var(--lav) 70%,#fff);text-align:center}
+.roles .sub{margin-inline:auto}
+.rl-row{display:flex;justify-content:center;flex-wrap:wrap;gap:clamp(10px,3vw,34px);margin-top:44px}
+.rl{background:none;border:0;font:inherit;cursor:pointer;display:grid;justify-items:center;gap:10px;padding:6px;color:var(--navy);font-weight:600;animation:bob var(--dur,6s) ease-in-out var(--del,0s) infinite alternate}
+.rl:nth-child(even){margin-top:34px}
+.rl svg{width:clamp(78px,11vw,108px);height:auto;filter:drop-shadow(0 14px 16px rgba(32,59,102,.25));transition:transform .35s cubic-bezier(.3,1.5,.5,1),filter .35s}
+.rl:hover svg,.rl:focus-visible svg,.rl.on svg{transform:scale(1.15);filter:drop-shadow(0 0 20px rgba(71,123,255,.7)) drop-shadow(0 14px 16px rgba(32,59,102,.25))}
+.rolep{max-width:620px;margin:40px auto 0;padding:30px 38px;border-radius:50% 50% 46% 54%/46% 50% 50% 54%;background:rgba(255,255,255,.78);backdrop-filter:blur(10px);box-shadow:0 20px 50px rgba(32,59,102,.12);min-height:150px;display:grid;align-content:center}
+.rolep h3{font-family:var(--disp);font-size:1.5rem;color:var(--navy);margin-bottom:6px}.rolep p{color:#3d5273}
+.rolep>*{animation:fade .45s both}
+.steps-s{padding:clamp(70px,10vw,110px) 0;text-align:center;background:#fff}
+.steps{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:46px}
+.steps::before{content:"";position:absolute;top:62px;left:17%;right:17%;border-top:3px dashed rgba(71,123,255,.35)}
+.st{position:relative;display:grid;justify-items:center;gap:8px}
+.st svg{width:104px;height:auto;filter:drop-shadow(0 14px 16px rgba(32,59,102,.22));animation:bob 6s ease-in-out infinite alternate}
+.st:nth-child(2) svg{animation-delay:-2s}.st:nth-child(3) svg{animation-delay:-4s}
+.st h3{font-family:var(--disp);font-size:1.3rem;color:var(--navy);margin-top:8px}.st p{max-width:26ch;color:#3d5273}
+.faq-s{padding:clamp(60px,9vw,100px) 0;background:linear-gradient(180deg,#fff,var(--pale))}
+.narrow{max-width:760px}.faq-s h2{text-align:center}
+.faq{display:grid;gap:12px;margin-top:34px}
+.faq details{border-radius:30px;background:#fff;box-shadow:0 8px 24px rgba(32,59,102,.08);border:2px solid transparent;transition:border-color .25s,box-shadow .25s}
+.faq details[open]{border-color:var(--blue);box-shadow:0 12px 30px rgba(71,123,255,.18)}
+.faq summary{list-style:none;cursor:pointer;padding:18px 26px;font-weight:600;color:var(--navy);display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:28px;height:28px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--pale);color:var(--blue);display:grid;place-items:center;font-size:1.2rem;line-height:1;transition:background .25s,color .25s}
+.faq details[open] summary::after{background:var(--blue);color:#fff;content:"–"}
+.faq details p{padding:0 26px 20px;color:#3d5273;animation:fade .4s both}
+@media(max-width:900px){.steps{grid-template-columns:1fr;gap:34px}.steps::before{display:none}.rl:nth-child(even){margin-top:0}.rolep{border-radius:36px}}
+/* motion helpers */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.veil{position:fixed;inset:0;z-index:50;background:var(--navy);clip-path:circle(0 at 50% 50%);pointer-events:none;transition:clip-path .45s ease-in}
+.veil.go{clip-path:circle(150% at 50% 50%)}
+@media(max-width:900px){
+ .hero{padding-top:96px}
+ .hero-in{grid-template-columns:1fr;text-align:center}
+ .lead{margin-inline:auto}.cta{justify-content:center}
+ .eco-grid{grid-template-columns:1fr}
+ .panel{min-height:0;border-radius:36px}
+ 
+ .bw.back{display:none}.bw.front{width:100%;transform:none}
+}
+@media(max-width:420px){.cta .btn{width:100%}.nav-r .link{padding:10px 8px}}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+ .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#explore">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="EduOne">
+    <svg class="mark" viewBox="0 0 100 120" aria-hidden="true"><defs><linearGradient id="mkb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#477BFF"/><stop offset="1" stop-color="#203B66"/></linearGradient></defs><path d="M50 4C50 4 8 50 8 76a42 42 0 0 0 84 0C92 50 50 4 50 4Z" fill="url(#mkb)"/><ellipse cx="33" cy="60" rx="8" ry="15" fill="#fff" opacity=".25" transform="rotate(18 33 60)"/><g fill="#fff" transform="translate(50 78) scale(1.25)"><path d="M-18-12Q-9-17 0-9Q9-17 18-12V12Q9 8 0 15Q-9 8-18 12Z"/><path d="M0-9V15" stroke="#203B66" stroke-width="2.5" fill="none"/></g><circle cx="74" cy="34" r="6" fill="#FF8585"/></svg>
+    <span class="wm">Edu<b>One</b></span>
+  </a>
+  <nav class="nav-r">
+    <a class="link" data-route="login" href="#">Sign In</a>
+    <a class="btn btn-red sm" data-route="register" href="#">Register Your School</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <canvas id="dust" aria-hidden="true"></canvas>
+    <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+    <div class="hero-in">
+      <div class="hero-txt">
+        <p class="kicker">eduone.com.ng</p>
+        <h1>A Whole School World.<br>Connected.</h1>
+        <p class="lead">Everything happening across your school, brought together in one beautiful digital experience.</p>
+        <div class="cta">
+          <a class="btn btn-navy" href="#explore">Explore EduOne</a>
+          <a class="btn btn-ghost" data-route="register" href="#">Register Your School</a>
+        </div>
+      </div>
+      <div class="stage-wrap">
+        <div class="stage" id="heroStage"></div>
+        <p class="cap" id="heroCap" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="eco" id="explore">
+    <div class="wrap">
+      <h2 class="rv">One Place. So Much Happening.</h2>
+      <p class="sub rv">Five areas, one connected school. Select a droplet to light up its corner of your school.</p>
+      <div class="eco-grid rv">
+        <div class="stage big" id="ecoStage"></div>
+        <div class="panel" id="ecoPanel" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="qmk" id="question-maker">
+    <div class="wrap qmk-in">
+      <div>
+        <p class="kicker rv">New</p>
+        <h2 class="rv">AI Question Maker</h2>
+        <p class="sub rv">Paste your lesson notes, pick the class and topic, and get a ready-to-use quiz you can share with students.</p>
+        <ul class="ticks rv"><li>Choose 5, 10, 15 or 20 questions</li><li>Mixed formats, multiple choice or high rigor</li><li>Download the quiz as a file to share</li></ul>
+        <a class="btn btn-navy rv" data-route="register" href="#">Try it with your school</a>
+      </div>
+      <div class="blobcard rv" aria-label="Sample quiz question">
+        <span class="tag">Sample</span>
+        <p class="q">Which part of a plant absorbs sunlight for photosynthesis?</p>
+        <button class="opt" type="button">Roots</button>
+        <button class="opt ok" type="button" data-ok="1">Leaves</button>
+        <button class="opt" type="button">Stem</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="roles" id="roles">
+    <div class="wrap">
+      <h2 class="rv">Made for everyone at school.</h2>
+      <p class="sub rv">Every person gets a workspace shaped around their job. Pick a droplet to see who it is for.</p>
+      <div class="rl-row rv" id="roleRow" role="tablist" aria-label="School roles"></div>
+      <div class="rolep rv" id="roleP" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="show">
+    <div class="wrap">
+      <h2 class="rv">A real platform, behind the door.</h2>
+      <p class="sub rv">EduOne leads into a working school management system. Sign in and you see only what your role allows.</p>
+      <div class="browsers rv" id="browsers">
+        <div class="bw back" data-depth="14">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <div class="body"><div class="sk w60"></div><div class="sk w90"></div><div class="sk w40"></div><div class="sk w75"></div></div>
+        </div>
+        <div class="bw front" data-depth="30">
+          <div class="bar"><i></i><i></i><i></i><span>eduone / dashboard</span></div>
+          <div class="app">
+            <ul class="side"><li class="on">Dashboard</li><li>Attendance</li><li>Results</li><li>Fees</li><li>Question Maker</li><li>Settings</li></ul>
+            <div class="main">
+              <div class="row"><div class="sk tile"></div><div class="sk tile"></div><div class="sk tile"></div></div>
+              <div class="sk w90"></div><div class="sk w75"></div><div class="sk w60"></div><div class="sk w90"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="steps-s" id="steps">
+    <div class="wrap">
+      <h2 class="rv">Up and running in three steps.</h2>
+      <div class="steps rv">
+        <div class="st"><svg viewBox="0 0 100 120" aria-hidden="true"><use href="#dd" fill="#477BFF"/><text x="50" y="92" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="40" fill="#fff">1</text></svg><h3>Register your school</h3><p>Create your account and add your school’s name and details.</p></div>
+        <div class="st"><svg viewBox="0 0 100 120" aria-hidden="true"><use href="#dd" fill="#9b8cff"/><text x="50" y="92" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="40" fill="#fff">2</text></svg><h3>Add your people</h3><p>Set up your classes, staff and students.</p></div>
+        <div class="st"><svg viewBox="0 0 100 120" aria-hidden="true"><use href="#dd" fill="#FF8585"/><text x="50" y="92" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="40" fill="#fff">3</text></svg><h3>Run your school</h3><p>Take attendance, record results, manage fees and send quizzes.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq-s" id="faq">
+    <div class="wrap narrow">
+      <h2 class="rv">Good questions.</h2>
+      <div class="faq rv">
+        <details><summary>Do I need to install anything?</summary><p>No. EduOne runs in your web browser, on a phone, tablet or computer.</p></details>
+        <details><summary>Who can see what?</summary><p>Each person signs in and sees only what their role allows, such as admin, bursar, teacher, student or parent.</p></details>
+        <details><summary>How do I register my school?</summary><p>Choose Register Your School, create your account and follow the steps to set up your school.</p></details>
+        <details><summary>Can teachers make quizzes?</summary><p>Yes. Paste your lesson notes into the Question Maker, choose how many questions you want, and download the quiz to share with students.</p></details>
+        <details><summary>Can parents follow their child’s progress?</summary><p>Parents and students have their own portal, so they can check what the school has shared with them.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="blob b4"></div><div class="blob b5"></div>
+    <div class="wrap">
+      <h2 class="rv">Welcome to EduOne.</h2>
+      <p class="sub rv">One connected future starts here.</p>
+      <a class="btn btn-big rv" id="finalBtn" data-route="register" href="#"><span>Register Your School</span></a>
+      <p class="new rv">Already registered? <a data-route="login" href="#">Sign In</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <i class="fd fd1" aria-hidden="true"></i><i class="fd fd2" aria-hidden="true"></i><i class="fd fd3" aria-hidden="true"></i>
+  <div class="wrap foot-in">
+    <div class="fb">
+      <a class="brand" href="#top" aria-label="EduOne"><svg class="mark" viewBox="0 0 100 120" aria-hidden="true"><defs><linearGradient id="mkf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6c97ff"/><stop offset="1" stop-color="#477BFF"/></linearGradient></defs><path d="M50 4C50 4 8 50 8 76a42 42 0 0 0 84 0C92 50 50 4 50 4Z" fill="url(#mkf)"/><ellipse cx="33" cy="60" rx="8" ry="15" fill="#fff" opacity=".28" transform="rotate(18 33 60)"/><g fill="#fff" transform="translate(50 78) scale(1.25)"><path d="M-18-12Q-9-17 0-9Q9-17 18-12V12Q9 8 0 15Q-9 8-18 12Z"/><path d="M0-9V15" stroke="#477BFF" stroke-width="2.5" fill="none"/></g><circle cx="74" cy="34" r="6" fill="#FF8585"/></svg><span class="wm">Edu<b>One</b></span></a>
+      <p>EduOne is a school management platform where any school can register and bring attendance, results, fees, records and quizzes together in one place.</p>
+      <div class="pills"><span>Works on any device</span><span>Role-based access</span></div>
+    </div>
+    <div>
+      <h4>Modules</h4>
+      <ul>
+        <li><a href="#explore" data-eco="academics">Academics</a></li>
+        <li><a href="#explore" data-eco="finance">Finance</a></li>
+        <li><a href="#explore" data-eco="admin">Administration</a></li>
+        <li><a href="#explore" data-eco="student">Student Experience</a></li>
+        <li><a href="#question-maker">AI Question Maker</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a class="hot" data-route="register" href="#">Register Your School</a></li>
+        <li><a data-route="login" href="#">Sign In</a></li>
+        <li><a href="#roles">Who it is for</a></li>
+        <li><a href="#steps">How it works</a></li>
+        <li><a href="#faq">Questions</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul class="ct" id="fContact"></ul>
+      <div class="soc" id="fSoc"></div>
+    </div>
+  </div>
+  <div class="wrap foot-bar"><span>© <span id="yr"></span> EduOne. All rights reserved.</span><span><a href="privacy.html">Privacy Policy</a> · Simple · Connected · Made for schools</span></div>
+</footer>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="dd" d="M50 4C50 4 8 50 8 76a42 42 0 0 0 84 0C92 50 50 4 50 4Z"/></defs></svg>
+<div class="veil" id="veil" aria-hidden="true"></div>
+
+<script>
+(() => {
+'use strict';
+const R = document;
+/* Where the buttons go. Set these to your app's sign-in page. */
+const ROUTES = { login: 'app.html', register: 'app.html#register' };
+/* Footer details. Fill in what you want shown; empty ones stay hidden. */
+const CONTACT = { phone: '', email: '', address: '' };
+const SOCIAL = { facebook: '', x: '', linkedin: '', instagram: '' };
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+const AREAS = [
+  { id:'academics', name:'Academics', c:['#477BFF','#203B66'], desc:'Attendance, assessments, results and academic records.',
+    icon:'<path d="M-18-12Q-9-17 0-9Q9-17 18-12V12Q9 8 0 15Q-9 8-18 12Z"/><path d="M0-9V15" stroke="var(--k)" stroke-width="2.5" fill="none"/>' },
+  { id:'finance', name:'Finance', c:['#FF8585','#D71920'], desc:'School fees, payments, bursary operations and financial records.',
+    icon:'<path d="M-17-9H13a4 4 0 0 1 4 4V13a4 4 0 0 1-4 4H-13a4 4 0 0 1-4-4Z"/><path d="M-13-13H8l-2 4H-13Z"/><circle cx="9" cy="4" r="3" fill="var(--k)"/>' },
+  { id:'admin', name:'Administration', c:['#5b78c4','#203B66'], desc:'Staff management, school records and institutional operations.',
+    icon:'<g stroke="#fff" stroke-width="2.5"><path d="M0-12L-14 10M0-12L14 10M-14 10H14M0-12V2M0 2L-14 10M0 2L14 10"/></g><circle cy="-12" r="5"/><circle cx="-14" cy="10" r="5"/><circle cx="14" cy="10" r="5"/><circle cy="2" r="4"/>' },
+  { id:'qm', name:'AI Question Maker', c:['#43c59e','#1f8a74'], desc:'Turn lesson notes into a ready-to-use quiz that students can take.',
+    icon:'<path d="M-13-17H6L14-9V17H-13Z"/><path d="M-7-4H7M-7 3H7M-7 10H1" stroke="var(--k)" stroke-width="2.5" stroke-linecap="round" fill="none"/>' },
+  { id:'student', name:'Student Experience', c:['#9b8cff','#477BFF'], desc:'Student information, learning and school activities.',
+    icon:'<path d="M0-14L22-4 0 6-22-4Z"/><path d="M-12 2V10Q0 17 12 10V2L0 8Z"/><path d="M22-4V8" stroke="#fff" stroke-width="2.5"/>' }
+];
+const EXTRAS = [
+  '<path d="M-14 14L-12 6 8-14 14-8-6 12Z"/>',
+  '<path d="M0-16C-10-16-12-6-12 2L-16 10H16L12 2C12-6 10-16 0-16Z"/><path d="M-4 13a4 4 0 0 0 8 0Z"/>',
+  '<path d="M0-16Q2-2 16 0Q2 2 0 16Q-2 2-16 0Q-2-2 0-16Z"/>'
+];
+const DROP = 'M50 4C50 4 8 50 8 76a42 42 0 0 0 84 0C92 50 50 4 50 4Z';
+
+const label = n => {
+  const t = 'text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" fill="#fff"', w = n.split(' ');
+  return w.length > 1 ? `<text x="50" y="94" ${t} font-size="9.5">${w[0]}</text><text x="50" y="105" ${t} font-size="9.5">${w.slice(1).join(' ')}</text>` : `<text x="50" y="101" ${t} font-size="${n.length > 11 ? 8 : 10.5}">${n}</text>`;
+};
+function build(el, cfg, cap) {
+  const { w, h, cx, cy, s, text, pos, ex } = cfg;
+  let d = `<svg viewBox="0 0 ${w} ${h}" role="group" aria-label="EduOne ecosystem"><defs>`;
+  AREAS.forEach(a => d += `<linearGradient id="g-${a.id}-${cfg.k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a.c[0]}"/><stop offset="1" stop-color="${a.c[1]}"/></linearGradient>`);
+  d += `<linearGradient id="mk-${cfg.k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#477BFF"/><stop offset="1" stop-color="#203B66"/></linearGradient><radialGradient id="hub-${cfg.k}"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#EEF4FF"/></radialGradient><clipPath id="cc-${cfg.k}"><circle r="40"/></clipPath></defs>`;
+  AREAS.forEach(a => { const p = pos[a.id]; d += `<line class="ln" data-id="${a.id}" x1="${cx}" y1="${cy}" x2="${p[0]}" y2="${p[1]}"/>`; });
+  d += `<g transform="translate(${cx} ${cy})"><circle class="ring" r="62"/><circle class="ring" r="62" style="animation-delay:1.6s"/><circle r="62" fill="url(#hub-${cfg.k})" stroke="rgba(32,59,102,.12)" stroke-width="2"/>
+    <g transform="translate(0 4) scale(.62) translate(-50 -66)"><path d="${DROP}" fill="url(#mk-${cfg.k})"/><ellipse cx="33" cy="60" rx="8" ry="15" fill="#fff" opacity=".25" transform="rotate(18 33 60)"/><g fill="#fff" transform="translate(50 78) scale(1.25)">${AREAS[0].icon.replace('var(--k)','#203B66')}</g><circle cx="74" cy="34" r="6" fill="#FF8585"/></g></g>`;
+  (ex || []).forEach((e, i) => { d += `<g class="extra" transform="translate(${e[0]} ${e[1]}) scale(${e[2]}) rotate(${e[3]})" aria-hidden="true"><g class="drop" style="--dur:${5 + i}s;--del:-${i}s"><path transform="translate(-50 -76)" d="${DROP}" fill="${i%2 ? '#FF8585' : '#E9E5FF'}" opacity=".85"/><g fill="${i%2 ? '#fff' : '#203B66'}" opacity=".9">${EXTRAS[i % 3]}</g></g></g>`; });
+  AREAS.forEach((a, i) => {
+    const p = pos[a.id], dep = (i % 2 ? 22 : 14) + i * 3;
+    d += `<g transform="translate(${p[0]} ${p[1]})"><g class="par" style="transform:translate(calc(var(--mx,0)*${dep}px),calc(var(--my,0)*${dep}px))">
+      <g class="drop" tabindex="0" role="button" aria-label="${a.name}: ${a.desc}" data-id="${a.id}" style="--dur:${5 + i * .9}s;--del:-${i * 1.3}s">
+      <g transform="scale(${s}) rotate(${p[2]}) translate(-50 -76)"><g class="shp">
+      <path d="${DROP}" fill="url(#g-${a.id}-${cfg.k})"/><ellipse cx="34" cy="62" rx="9" ry="16" fill="#fff" opacity=".22" transform="rotate(18 34 62)"/>
+      <g fill="#fff" style="--k:${a.c[1]}" transform="translate(50 ${text ? 62 : 76}) scale(${text ? .72 : 1})">${a.icon}</g>
+      ${text ? label(a.name) : ''}
+      </g></g></g></g></g>`;
+  });
+  el.innerHTML = d + '</svg>';
+
+  const lines = el.querySelectorAll('.ln'), drops = el.querySelectorAll('.drop[data-id]');
+  const set = id => {
+    drops.forEach(x => x.classList.toggle('on', x.dataset.id === id));
+    lines.forEach(x => x.classList.toggle('on', x.dataset.id === id));
+    cap(id && AREAS.find(a => a.id === id));
+  };
+  drops.forEach(x => {
+    x.addEventListener('mouseenter', () => set(x.dataset.id));
+    x.addEventListener('focus', () => set(x.dataset.id));
+    x.addEventListener('click', () => set(x.dataset.id));
+    x.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); set(x.dataset.id); } });
+  });
+  return set;
+}
+
+const heroCap = R.getElementById('heroCap');
+const heroDefault = heroCap.textContent;
+const heroSet = build(R.getElementById('heroStage'), {
+  k:'h', w:600, h:560, cx:300, cy:285, s:.95, text:false,
+  pos:{ academics:[135,150,-5], finance:[470,130,6], admin:[110,425,5], student:[485,420,-6], qm:[300,72,3] },
+  ex:[[555,285,.45,-12],[300,520,.42,8],[45,290,.45,12]]
+}, a => { heroCap.innerHTML = a ? `<strong>${a.name}.</strong> ${a.desc}` : heroDefault; });
+
+const panel = R.getElementById('ecoPanel');
+const show = a => { if (!a) return; panel.innerHTML = `<h3>${a.name}</h3><p>${a.desc}</p>`; panel.style.background = `linear-gradient(135deg,rgba(255,255,255,.85),${a.c[0]}22)`; };
+const ecoSet = build(R.getElementById('ecoStage'), {
+  k:'e', w:800, h:520, cx:400, cy:262, s:1.55, text:true,
+  pos:{ academics:[165,150,-4], finance:[640,135,5], admin:[185,395,4], student:[630,385,-5], qm:[400,118,2] },
+  ex:[[740,265,.55,-10],[400,480,.5,6],[55,270,.55,12]]
+}, show);
+ecoSet('academics');
+
+/* cursor parallax (desktop only) */
+if (!reduce && fine) {
+  let tx = 0, ty = 0, raf = 0;
+  const stages = R.querySelectorAll('.stage'), br = R.getElementById('browsers');
+  addEventListener('pointermove', e => {
+    tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1;
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      stages.forEach(s => { s.style.setProperty('--mx', tx.toFixed(3)); s.style.setProperty('--my', ty.toFixed(3)); });
+      br.querySelectorAll('.bw').forEach(b => { const k = +b.dataset.depth; b.style.setProperty('--px', (tx * k).toFixed(1) + 'px'); b.style.setProperty('--py', (ty * k * .6).toFixed(1) + 'px'); });
+    });
+  }, { passive:true });
+}
+
+/* ambient dust, paused when hero is off-screen */
+(() => {
+  if (reduce) return;
+  const c = R.getElementById('dust'), x = c.getContext('2d');
+  const n = innerWidth < 700 ? 16 : 42; let W, H, run = true;
+  const fit = () => { const r = devicePixelRatio > 1.5 ? 1.5 : 1; W = c.width = c.offsetWidth * r; H = c.height = c.offsetHeight * r; };
+  fit(); addEventListener('resize', fit);
+  const cols = ['71,123,255','255,133,133','155,140,255'];
+  const P = Array.from({ length:n }, () => ({ x:Math.random() * W, y:Math.random() * H, r:Math.random() * 3 + 1, v:Math.random() * .35 + .1, c:cols[(Math.random() * 3) | 0], o:Math.random() * .5 + .2 }));
+  const tick = () => {
+    if (!run) return;
+    x.clearRect(0, 0, W, H);
+    P.forEach(p => { p.y -= p.v; p.x += Math.sin(p.y / 60) * .25; if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
+      x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.283); x.fillStyle = `rgba(${p.c},${p.o})`; x.fill(); });
+    requestAnimationFrame(tick);
+  };
+  new IntersectionObserver(([e]) => { const was = run; run = e.isIntersecting; if (run && !was) tick(); }).observe(c);
+  tick();
+})();
+
+
+/* roles: pick a droplet */
+(() => {
+  const ic = id => AREAS.find(a => a.id === id).icon;
+  const ROLES = [
+    { n:'Admin', c:['#5b78c4','#203B66'], i:ic('admin'), d:'Manage the school: staff, records, classes and settings, with a view across everything.' },
+    { n:'Bursar', c:['#FF8585','#D71920'], i:ic('finance'), d:'Keep fees, invoices and payments in order, and see who has paid and who has not.' },
+    { n:'Teacher', c:['#477BFF','#203B66'], i:ic('academics'), d:'Take attendance, record results, set homework and make quizzes for your classes.' },
+    { n:'Student', c:['#9b8cff','#477BFF'], i:ic('student'), d:'Your own portal for school information, learning and activities.' },
+    { n:'Parent', c:['#43c59e','#1f8a74'], i:'<circle cx="-7" cy="-8" r="6"/><circle cx="9" cy="-6" r="5"/><path d="M-18 14Q-18 3-7 3Q4 3 4 14Z"/><path d="M5 14Q5 6 12 6Q19 6 19 14Z"/>', d:'Follow what the school shares about your child, all in one place.' }
+  ];
+  const row = R.getElementById('roleRow'), box = R.getElementById('roleP');
+  row.innerHTML = ROLES.map((r, k) => `<button class="rl" role="tab" aria-selected="false" data-k="${k}" style="--dur:${5 + k * .7}s;--del:-${k * 1.1}s"><svg viewBox="0 0 100 120" aria-hidden="true"><defs><linearGradient id="rg${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${r.c[0]}"/><stop offset="1" stop-color="${r.c[1]}"/></linearGradient></defs><path d="${DROP}" fill="url(#rg${k})"/><ellipse cx="33" cy="60" rx="8" ry="15" fill="#fff" opacity=".25" transform="rotate(18 33 60)"/><g fill="#fff" style="--k:${r.c[1]}" transform="translate(50 76)">${r.i}</g></svg>${r.n}</button>`).join('');
+  const pick = k => {
+    row.querySelectorAll('.rl').forEach((b, j) => { b.classList.toggle('on', j === k); b.setAttribute('aria-selected', j === k); });
+    box.innerHTML = `<h3>${ROLES[k].n}</h3><p>${ROLES[k].d}</p>`;
+  };
+  row.querySelectorAll('.rl').forEach((b, k) => { b.addEventListener('click', () => pick(k)); b.addEventListener('mouseenter', () => fine && pick(k)); b.addEventListener('focus', () => pick(k)); });
+  pick(2);
+})();
+
+/* footer: contact, socials, year */
+(() => {
+  const e = t => String(t).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+  const I = {
+    globe:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>',
+    phone:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>',
+    mail:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg>',
+    pin:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>'
+  };
+  let l = `<li>${I.globe}<a href="https://eduone.com.ng" style="transform:none">eduone.com.ng</a></li>`;
+  if (CONTACT.phone) l += `<li>${I.phone}<a href="tel:${e(CONTACT.phone.replace(/\s/g, ''))}">${e(CONTACT.phone)}</a></li>`;
+  if (CONTACT.email) l += `<li>${I.mail}<a href="mailto:${e(CONTACT.email)}">${e(CONTACT.email)}</a></li>`;
+  if (CONTACT.address) l += `<li>${I.pin}<span>${e(CONTACT.address)}</span></li>`;
+  R.getElementById('fContact').innerHTML = l;
+  const P = {
+    facebook:'M14 8V6.5c0-.8.2-1.2 1.3-1.2H17V2h-2.6C11.5 2 10 3.700 10 6.200V8H7.500v3.300H10V22h4V11.300h2.700L17 8z',
+    x:'M17.800 3h2.900l-6.300 7.200L21.800 21h-5.800l-4.500-5.900L6.300 21H3.400l6.700-7.700L2.700 3h6l4.100 5.400zm-1 16.300h1.600L7.700 4.600H6z',
+    linkedin:'M4.500 9h3.700v12H4.500zM6.300 3.200a2.100 2.100 0 1 1 0 4.200 2.100 2.100 0 0 1 0-4.200zM10.500 9h3.500v1.700c.5-1 1.800-2 3.700-2 3.900 0 4.600 2.500 4.600 5.800V21h-3.700v-5.500c0-1.300 0-3-1.900-3s-2.200 1.400-2.200 2.900V21h-3.700z',
+    instagram:'M7.500 2h9A5.500 5.500 0 0 1 22 7.500v9a5.500 5.500 0 0 1-5.500 5.500h-9A5.500 5.500 0 0 1 2 16.500v-9A5.500 5.500 0 0 1 7.500 2zm0 2A3.500 3.500 0 0 0 4 7.500v9A3.500 3.500 0 0 0 7.500 20h9a3.500 3.500 0 0 0 3.500-3.500v-9A3.500 3.500 0 0 0 16.500 4zM12 7.500a4.500 4.500 0 1 1 0 9 4.500 4.500 0 0 1 0-9zm0 2a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5zm5-3.200a1.100 1.100 0 1 1 0 2.200 1.100 1.100 0 0 1 0-2.200z'
+  };
+  R.getElementById('fSoc').innerHTML = Object.keys(P).filter(k => SOCIAL[k]).map(k => `<a href="${e(SOCIAL[k])}" target="_blank" rel="noopener" aria-label="${k}"><svg viewBox="0 0 24 24"><path d="${P[k]}"/></svg></a>`).join('');
+  R.getElementById('yr').textContent = new Date().getFullYear();
+})();
+
+/* sample quiz: tap an answer */
+R.querySelectorAll('.opt').forEach(o => o.addEventListener('click', () => {
+  R.querySelectorAll('.opt').forEach(x => x.classList.remove('right', 'wrong'));
+  o.classList.add(o.dataset.ok ? 'right' : 'wrong');
+}));
+
+/* scroll reveal + nav shadow */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold:.15 });
+R.querySelectorAll('.rv').forEach(el => io.observe(el));
+const nav = R.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('sc', scrollY > 10), { passive:true });
+
+/* button glow follows pointer */
+const fb = R.getElementById('finalBtn');
+fb.addEventListener('pointermove', e => { const r = fb.getBoundingClientRect(); fb.style.setProperty('--bx', e.clientX - r.left + 'px'); fb.style.setProperty('--by', e.clientY - r.top + 'px'); });
+
+/* route links, with a short circular wipe */
+const veil = R.getElementById('veil');
+R.querySelectorAll('[data-route]').forEach(a => {
+  a.setAttribute('href', ROUTES[a.dataset.route]);
+  a.addEventListener('click', e => {
+    if (reduce || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault(); veil.classList.add('go');
+    setTimeout(() => { location.href = a.getAttribute('href'); }, 420);
+  });
+});
+addEventListener('pageshow', () => veil.classList.remove('go'));
+R.querySelectorAll('a[href^="#"]:not([data-route])').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault(); if (a.dataset.eco) ecoSet(a.dataset.eco); const id = a.getAttribute('href').slice(1), t = id && id !== 'top' ? R.getElementById(id) : null;
+  t ? t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }) : scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+}));
+})();
+</script>
+</body>
+</html>
