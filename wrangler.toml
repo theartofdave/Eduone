@@ -1,0 +1,6 @@
+name = "spring-butterfly-bf31"
+compatibility_date = "2025-01-01"
+account_id = "aa5e6e3772f009bedcd5ccbcc85c00ed"
+
+[assets]
+directory = "./"
